@@ -68,7 +68,7 @@ If a plan already exists, Start and Resume preserve its frozen item selection, m
 ## Automatic waiting and failures
 
 - On battery at or below 15%, the worker stops active sampling and waits. It resumes after AC power returns or the battery exceeds 25%. The thresholds are configurable. The worker saves this waiting state before child cleanup. It survives worker restart and manual pause. A manual pause takes precedence over recovery.
-- Below the configured disk reserve, the worker waits without deleting existing files. It resumes after enough space becomes available.
+- Below the configured disk reserve (default 16 GB free), the worker waits without deleting existing files. It resumes after enough space becomes available.
 - The worker waits when another pipeline owns the same QA-state lock or GPU lease. It rechecks power, disk space, and pipeline ownership during the GPU wait.
 - An incomplete item gets a bounded number of attempts with a delay. Other pending items can still finish. Content quarantine stays in the QA ledger.
 - The controller reports repeated failures, missing prerequisites, changed snapshots, or quarantine as **needs attention**. It never reports them as completed. Resume rechecks the environment and can retry controller failures. It does not erase QA quarantine.

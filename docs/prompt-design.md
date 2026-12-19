@@ -27,6 +27,22 @@ Choose a view for the geometry under review. Motor shafts and cable exits need a
 
 Do not turn meaningless labels such as `variation 12` into invented dimensions or topology. Repeated unspecified variants use bounded camera variation. The source label remains in provenance. Preserve an explicit upside-down, open, folded, or articulated pose. Avoid contradictory backdrop instructions, motion blur, generic attachment lists, and photography keyword chains.
 
+## Text, emblems, and clean surfaces at generation time
+
+Manifest recipes use `PROMPT_VERSION = 2`. At generation time, `normalize_generation_prompt()` in [generation_prompts.py](../scripts/local/generation_prompts.py) adapts the capture line. It does not edit the frozen files in `manifests/`. The rule depends on the subject text:
+
+- **Named agency or unit:** The subject names an organization from a fixed table, for example `THW`, `FEUERWEHR`, `RÖDA KORSET`, `STRAŻ`, or `rescEU`. The prompt keeps only the requested emblem. If lettering appears, it must use large, bold, sans-serif block letters spelled exactly as the canonical label. Subtitles and extra stickers are not permitted.
+- **Explicit marking without a named label:** The subject requests a symbol, for example a red cross emblem. The prompt keeps only the requested symbols. All other panels stay plain, with no invented text, brand names, coats of arms, labels, or fine print.
+- **No requested marking:** All surfaces stay plain and unbranded. The prompt forbids text, lettering, brand names, logos, crests, labels, stickers, and placards.
+
+Additional clauses apply to specific subjects:
+
+- **Road vehicles:** Keep license plates blank.
+- **Machines with multiple attachments:** Show one primary attachment on the boom, with no loose spare attachments.
+- **Portable satellite ground terminals:** Show the dish deployed on its tripod and connected to the transceiver, not packed in a crate.
+
+Every prompt also forbids watermarks, measurement arrows, and extra props. To add a label, change the pattern table in `generation_prompts.py` and its tests. Prompt rules do not prove correct spelling. Inspect the reference image and the textured mesh views for each pilot item.
+
 ## Apply and inspect
 
 From the repository root:
