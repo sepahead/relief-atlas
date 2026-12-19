@@ -1,7 +1,7 @@
 {
   "schema": "sepahead.agent-index.v1",
   "repository": "sepahead/relief-atlas",
-  "summary": "relief-atlas: manifest-driven humanitarian and civil-protection assets using local Qwen-Image-2.1 and TRELLIS.2 or separate paid cloud backends, offline recovery controls, artifact-bound QA and release accounting, researched prompt recipes, and preserved earlier collections. The four active manifests define 10,079 items; Git retains 125 earlier mesh metadata records. AGENTS.md is the operating contract.",
+  "summary": "relief-atlas turns manifest items into humanitarian and civil-protection 3D assets. It uses local Qwen-Image-2.1 and TRELLIS.2 or separate paid cloud backends. It includes offline recovery controls, artifact-bound QA, release accounting, researched prompt recipes, and preserved earlier collections. The four active manifests define 10,079 items: 9,509 allowed, 540 restricted, and 30 blocked under the default policy. Git retains 125 earlier metadata.json records: 57 in outputs_relief/ and 68 in legacy_original/. AGENTS.md is the operating contract.",
   "entry_documents": [
     {
       "path": "AGENTS.md",
@@ -9,7 +9,7 @@
     },
     {
       "path": "README.md",
-      "role": "dataset overview, pipelines, content policy and setup"
+      "role": "dataset overview, pipelines, content policy, and setup"
     },
     {
       "path": "CITATION.cff",
@@ -17,26 +17,26 @@
     },
     {
       "path": "CLAUDE.md",
-      "role": "Claude orientation; shared agent contract remains authoritative"
+      "role": "Claude orientation; the shared agent contract remains authoritative"
     },
     {
       "path": "docs/offline-run.md",
-      "role": "offline start, pause, resume and recovery workflow"
+      "role": "offline start, pause, resume, and recovery workflow"
     },
     {
       "path": "docs/prompt-design.md",
-      "role": "reference recipes, research provenance and visual review"
+      "role": "reference recipes, research provenance, and visual review"
     },
     {
       "path": "docs/readme-diagrams.md",
-      "role": "SVG diagram contracts, regeneration and visual validation"
+      "role": "SVG diagram contracts, regeneration, and visual validation"
     }
   ],
   "delivery": {
     "default_branch": "main",
-    "merge": "Commit authorized changes and push to main after the gates pass; pipeline and retained-manifest changes require an owner request.",
-    "signing": "follows the committer's configuration; not required",
-    "attribution": "no AI attribution, co-author trailers or generated-by lines",
+    "merge": "Commit authorized changes and push to main after the gates pass. Pipeline and retained-manifest changes require an owner request.",
+    "signing": "Follow the committer's configuration; not required.",
+    "attribution": "No AI attribution, co-author trailers, or generated-by lines.",
     "owner_only": [
       "release",
       "tag",
@@ -48,14 +48,14 @@
   "gates": [
     {
       "id": "pipeline-tests",
-      "when": "scripts/, config/, meshmaker/, tests/ or a manifest changes",
+      "when": "scripts/, config/, meshmaker/, tests/, or a manifest changes",
       "command": "python3 -m unittest discover -s tests",
       "cost": "fast",
       "environment": "requirements-local.txt"
     },
     {
       "id": "agent-index",
-      "when": "before each push; keep entry documents, paths and gates consistent",
+      "when": "before each push; keep entry documents, paths, and gates consistent",
       "command": "python3 scripts/check_agent_index.py",
       "cost": "fast"
     },
@@ -81,7 +81,7 @@
     },
     {
       "id": "readme-diagrams",
-      "when": "SVG diagram source, variants or README diagram references change",
+      "when": "SVG diagram source, variants, or README diagram references change",
       "command": "python3 scripts/render_readme_diagrams.py --check",
       "cost": "fast"
     }
@@ -128,11 +128,11 @@
       "Resume.command",
       "Status.command"
     ],
-    "defaults": "config/offline_run.json",
+    "defaults": "config/offline_run.json: interleaved order, local/qwen-image-2.1 with 40 steps and 1024 px images, TRELLIS.2 1024_cascade with 2048 textures, 300,000 target faces, and SPZ falling back to SPLAT",
     "guide": "docs/offline-run.md",
-    "network": "macOS worker and descendants deny network access; cached local generation does not run setup or the paid backend",
-    "selection": "saved manifest snapshots; default policy eligibility; explicit selection never broadens on resume",
-    "completion": "positive release membership with current artifact-bound image, mesh and Gaussian QA",
-    "interruption": "reuse verified commits; restart an uncommitted sampling stage"
+    "network": "The macOS worker and its descendants deny network access. Cached local generation does not run setup or the paid backend.",
+    "selection": "The offline controller uses saved manifest snapshots and default policy eligibility. Explicit selection never broadens on resume.",
+    "completion": "Completion requires positive release membership with current artifact-bound image, mesh, and Gaussian QA gates.",
+    "interruption": "Resume reuses verified commits and restarts an uncommitted sampling stage."
   }
 }
