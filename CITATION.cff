@@ -1,25 +1,31 @@
 cff-version: 1.2.0
-message: "If you use this dataset, please cite it as below."
-title: "relief-atlas: 10K+ 3D Mesh Assets for Disaster Relief and Civil Protection"
-type: dataset
+message: "If you use this generation pipeline or its manifests, please cite it as below."
+title: "relief-atlas: Local and Cloud Synthetic 3D Generation Pipeline for Disaster Relief and Civil Protection"
+type: software
 authors:
   - family-names: Mahmoudian
     given-names: Sepehr
+    orcid: "https://orcid.org/0000-0003-0884-9343"
 year: 2026
 license: MIT
 repository-code: "https://github.com/sepahead/relief-atlas"
 abstract: >
-  A large-scale collection of 10,079 3D mesh assets for disaster relief,
-  humanitarian aid, and civil protection. Covers equipment and vehicles
-  from Germany (DRK, THW, Feuerwehr, Bundespolizei, Bundeswehr), EU
-  Civil Protection, Ukraine recovery operations, and global natural
-  disaster response. Generated via GPT-Image to Trellis 2 / Tripo v3.1
-  / Hunyuan3D pipeline with model-optimized prompts.
+  A manifest-driven local and cloud synthetic 3D asset generation pipeline
+  covering 10,079 planned disaster-relief, humanitarian-aid, and civil-protection
+  items across Germany (DRK, THW, Feuerwehr, Bundespolizei, Bundeswehr), EU Civil
+  Protection, Ukraine recovery, and global disaster response. Runs locally on
+  Apple Silicon (Qwen-Image-2.1 to TRELLIS.2-4B) or via optional cloud backends
+  with content-policy screening, automated multi-view QA, and dual glTF 2.0 Binary
+  (GLB) mesh plus 3D Gaussian splat (SPZ/SPLAT) export. Generated 3D mesh and
+  splat datasets are hosted separately on Hugging Face rather than in this code
+  repository or Zenodo source archive.
 keywords:
   - disaster-relief
   - humanitarian-aid
   - 3d-meshes
+  - gaussian-splatting
   - robotics
   - simulation
   - civil-protection
   - embodied-ai
+  - generation-pipeline

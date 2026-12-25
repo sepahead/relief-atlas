@@ -1,0 +1,10 @@
+# Keep Zenodo / GitHub release archives strictly code, manifests, docs, and tests.
+# Generated 3D meshes, Gaussian splats, and raw output directories are hosted separately on Hugging Face.
+outputs_relief/ export-ignore
+legacy_original/ export-ignore
+meshmaker/ export-ignore
+state/ export-ignore
+*.glb export-ignore
+*.spz export-ignore
+*.splat export-ignore
+*.ply export-ignore

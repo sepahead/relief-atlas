@@ -1,0 +1,37 @@
+{
+  "title": "relief-atlas: Local and Cloud Synthetic 3D Generation Pipeline for Disaster Relief and Civil Protection",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Mahmoudian, Sepehr",
+      "orcid": "0000-0003-0884-9343"
+    }
+  ],
+  "description": "<p><strong>Generation pipeline, manifests, policy screening, and QA software only (no 3D mesh/GLB or Gaussian splat binaries).</strong> Generated 3D datasets for <code>relief-atlas</code> are distributed separately on Hugging Face (<a href=\"https://huggingface.co/torusprime\">huggingface.co/torusprime</a>) rather than in this Zenodo code archive.</p><p><code>relief-atlas</code> is a manifest-driven local and cloud synthetic 3D asset generation pipeline covering 10,079 planned disaster-relief, humanitarian-aid, and civil-protection items across Germany (DRK, THW, Feuerwehr, Bundespolizei, Bundeswehr), EU Civil Protection, Ukraine recovery, and global disaster response. It supports fully local Apple Silicon generation (<code>Qwen-Image-2.1</code> to <code>TRELLIS.2-4B</code>) and optional cloud backends with content-policy screening, hash-bound multi-view QA, and dual glTF 2.0 Binary (GLB) mesh plus 3D Gaussian splat (SPZ/SPLAT) export. Raw outputs and mesh/splat formats are excluded from release archives via <code>.gitattributes</code> (<code>export-ignore</code>).</p>",
+  "keywords": [
+    "disaster-relief",
+    "humanitarian-aid",
+    "3d-meshes",
+    "gaussian-splatting",
+    "robotics",
+    "simulation",
+    "civil-protection",
+    "embodied-ai",
+    "generation-pipeline"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/sepahead/relief-atlas",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://huggingface.co/torusprime",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    }
+  ],
+  "notes": "Code, manifests, tests, and documentation only; generated 3D meshes and Gaussian splats are distributed separately on Hugging Face."
+}
