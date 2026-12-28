@@ -18,9 +18,13 @@ Edit [scripts/render_readme_diagrams.py](../scripts/render_readme_diagrams.py). 
 # From the repository root
 python3 scripts/render_readme_diagrams.py
 python3 scripts/render_readme_diagrams.py --check
+python3 scripts/zoom_figures.py --write
+python3 -IBS scripts/zoom_figures.py --check
 python3 scripts/check_agent_index.py
 git diff --check
 ```
+
+`scripts/zoom_figures.py --write` renders opaque 2,304-px PNGs under `assets/figures/` from the wide light SVGs for the README **Zoom in** buttons and refreshes `assets/figures/zoom-figures.tsv`. `--check` uses only the Python standard library.
 
 The generator uses Python's standard library. It writes twelve SVGs under `assets/diagrams/`. It does not load models, make network requests, install packages, operate a service, or change generated assets. `--check` reads the expected variants. It exits nonzero when a file is missing or differs from the authored source. Keep the generated variants in Git so the README works offline.
 

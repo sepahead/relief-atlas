@@ -53,6 +53,8 @@ A fresh checkout has no local assets or QA ledgers, so pending work is expected.
   <img src="assets/diagrams/local-pipeline-light.svg" width="1120" alt="Local pipeline: a policy-screened saved selection feeds Qwen-Image-2.1 and image QA, then TRELLIS.2 with DINOv3 and the trained structure decoder. One decoded mesh and voxel grid produce a textured GLB mesh and a Gaussian container, each with its own QA gate. A separate audit determines release membership.">
 </picture>
 
+<a href="https://raw.githubusercontent.com/sepahead/relief-atlas/main/assets/figures/local-pipeline.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 The local pipeline keeps the same item selection across generation, QA, and release. TRELLIS.2 decodes one shared mesh and voxel grid, then exports a textured GLB mesh and a Gaussian container. Arrows in the figure show data flow; generation steps run sequentially.
 
 Every generation stage and QA stage uses the same selection and policy flags. When an item fails content QA, the pipeline retries with a new seed. After three content rejections, the pipeline quarantines the item. Missing renderers or runtime errors stop the run without deleting valid assets. A separate release command computes which deliverables qualify for release.
@@ -171,6 +173,8 @@ To change item selection or output/state folders, pause first and run `./atlas s
   <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/offline-recovery-dark.svg">
   <img src="assets/diagrams/offline-recovery-light.svg" width="1120" loading="lazy" alt="Offline recovery: saved intent controls the worker. Pause saves intent before stopping child processes; Status is read-only. Resume checks the saved plan, file hashes, and current QA, then generates a missing reference, rebuilds incomplete 3D from a committed image, runs missing QA on complete exports, or audits final release membership. A crashed worker restarts in a logged-in session when intent is running; reboot recovery requires login.">
 </picture>
+
+<a href="https://raw.githubusercontent.com/sepahead/relief-atlas/main/assets/figures/offline-recovery.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 You can pause between any stages, including after a reference image commits and before 3D generation finishes. Resume checks files and commit metadata on disk instead of trusting old progress messages:
 
@@ -389,6 +393,8 @@ nohup bash scripts/local/run_forever.sh > state/full_run.log 2>&1 &
   <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/artifact-evidence-dark.svg">
   <img src="assets/diagrams/artifact-evidence-light.svg" width="1120" loading="lazy" alt="Three separate claims: committed PNG and 3D files carry matching model and source-image hashes; current image, mesh, and Gaussian QA bind inspected file hashes; a separate release audit checks default policy eligibility, no overrides or quarantine, complete deliverables, and all current QA passes. Visual fidelity and physics suitability require separate human review.">
 </picture>
+
+<a href="https://raw.githubusercontent.com/sepahead/relief-atlas/main/assets/figures/artifact-evidence.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 Committed files, current QA certification, and release membership are separate claims. The release manifest records positive local membership; publishing files is a separate owner action. Visual quality and physical suitability require separate human review.
 

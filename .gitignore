@@ -53,6 +53,7 @@ outputs_relief/
 **/*.stl
 **/*.fbx
 **/*.png
+!assets/figures/*.png
 **/*.jpg
 **/*.jpeg
 **/*.webp
