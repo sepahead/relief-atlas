@@ -13,20 +13,20 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets" / "diagrams"
-SANS = "Arial, Helvetica, sans-serif"
-MONO = "Menlo, Consolas, monospace"
+SANS = "'Source Sans Pro', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
+MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 THEMES = {
     "light": {
-        "bg": "#f6f8fc", "panel": "#ffffff", "ink": "#182235", "muted": "#526176",
-        "line": "#ccd5e2", "route": "#526176", "rose": "#9f1239", "rose_bg": "#fff1f2",
-        "blue": "#1d4ed8", "blue_bg": "#eff6ff", "teal": "#0f766e", "teal_bg": "#f0fdfa",
-        "amber": "#92400e", "amber_bg": "#fffbeb", "grid": "#e1e7ef",
+        "bg": "#F7F3E9", "panel": "#FCFBF7", "ink": "#2C3E50", "muted": "#596A73",
+        "line": "#D2E0E2", "route": "#596A73", "rose": "#743E37", "rose_bg": "#F6EBE8",
+        "blue": "#1F3F60", "blue_bg": "#EDF2F6", "teal": "#1F6968", "teal_bg": "#EBF4F3",
+        "amber": "#916400", "amber_bg": "#FBF4E4", "grid": "#E9E4D8",
     },
     "dark": {
-        "bg": "#0d1117", "panel": "#161e2b", "ink": "#eaf0f8", "muted": "#a7b3c4",
-        "line": "#344358", "route": "#8796ad", "rose": "#fda4af", "rose_bg": "#381724",
-        "blue": "#93c5fd", "blue_bg": "#172848", "teal": "#5eead4", "teal_bg": "#10352f",
-        "amber": "#fcd34d", "amber_bg": "#3d2b12", "grid": "#273448",
+        "bg": "#0D1826", "panel": "#142336", "ink": "#FAF8F2", "muted": "#94A8B8",
+        "line": "#2C435D", "route": "#94A8B8", "rose": "#E0867B", "rose_bg": "#2B1C22",
+        "blue": "#6FA8DC", "blue_bg": "#15283E", "teal": "#4EC6C2", "teal_bg": "#112C32",
+        "amber": "#DCA520", "amber_bg": "#2A2416", "grid": "#1E3249",
     },
 }
 RECOVERY_ROWS = (

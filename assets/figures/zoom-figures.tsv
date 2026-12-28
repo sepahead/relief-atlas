@@ -1,5 +1,5 @@
 # base: https://raw.githubusercontent.com/sepahead/relief-atlas/main/
 image	height	source	source_sha256
-local-pipeline.png	1720	assets/diagrams/local-pipeline-light.svg	57b8e2619ba9ced09603568b5487079867f572488fc4a8e6070f650409a8665f
-offline-recovery.png	2041	assets/diagrams/offline-recovery-light.svg	137213037448b85675f192754ff22a942278909c1dcf29d9ede28f7a4e4b9f4c
-artifact-evidence.png	1737	assets/diagrams/artifact-evidence-light.svg	d2ede365278ff203dfa82916503891c0dfdb7a1dd49718a093b48e679ba66803
+local-pipeline.png	1720	assets/diagrams/local-pipeline-light.svg	64abce192b600a54ed2c3216552a049442e764e6124c937e4b90d72f371b6813
+offline-recovery.png	2041	assets/diagrams/offline-recovery-light.svg	ae6a8ca01b073fe4de3442491ad41755c4c74ba5dc635ca1b1624967b098beb5
+artifact-evidence.png	1737	assets/diagrams/artifact-evidence-light.svg	f3a52c4b4138f02deb891cac871a9e1fb157a0d4b925695c3a51ba2eda7832b9
